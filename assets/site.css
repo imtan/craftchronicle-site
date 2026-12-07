@@ -112,14 +112,22 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
   overflow: hidden;
   color: transparent;
   font-size: inherit;
-  line-height: 0;
+  /* 1lh を見出しの行の高さにするため、line-height は見出しから受け継ぐ
+     （0 にすると 1lh も 0 になり、◆が上にずれる） */
+  line-height: inherit;
   -webkit-text-stroke: 0;
   transform: rotate(45deg);
   background: linear-gradient(135deg, #fff 0 18%, var(--sky-band) 40%, var(--teal) 100%);
   border: 2px solid var(--cloud);
   box-shadow: 0 0 0 2px var(--edge-deep);
-  /* 見出しが2行になっても◆は1行目の中央に揃える */
-  margin-top: 0.43em;
+  /* 見出しが2行になっても◆は1行目の文字の縦の中央に揃える。
+     ◆の箱の高さは 0.5em。先の em 値は 1lh が使えないブラウザ向け（.ribbon の line-height 1.35 から） */
+  margin-top: 0.425em;
+  margin-top: calc((1lh - 0.5em) / 2);
+}
+/* .feature-head は line-height 1.4 なので、em の予備値だけ変える */
+.feature-head .dia {
+  margin-top: 0.45em;
   margin-top: calc((1lh - 0.5em) / 2);
 }
 /* 見出しの文字の部分。flex の子は「◆」「文字」「::after の◆」だけにする
