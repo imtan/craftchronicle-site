@@ -67,6 +67,9 @@ p { margin: 0 0 1em; }
 /* 日本語の行末に1〜2文字だけ残る行を防ぐ（文節で折り返す） */
 p, li, figcaption { word-break: auto-phrase; text-wrap: pretty; }
 h1, h2, h3, .hero-catch, .hero-tag, .lead-hook { word-break: auto-phrase; text-wrap: balance; }
+/* トップのストア文: 文節の切れ目に <wbr> を入れてあるので、どのブラウザでも
+   そこでだけ折る（auto-phrase は Chrome 系のみのため keep-all に置き換える） */
+.phrase { word-break: keep-all; overflow-wrap: anywhere; }
 a { color: var(--teal-ink); text-underline-offset: 0.2em; }
 a:hover { color: var(--navy); }
 a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-radius: 4px; }
@@ -343,27 +346,35 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
   .story { padding: 140px 0; }
   .story-panel { padding: var(--sp-7); text-align: center; }
 }
-/* PC: 街並み（800px幅）を引き伸ばさず、角丸の絵として本文の横に置く */
+/* PC: 街並み（800px幅）を引き伸ばさず、角丸の絵として置く。
+   あらすじの4文（最長32字）を1行ずつに収めるため、白い面の文字幅は 34em 以上を確保する。
+   960〜1279px: 1カラム（絵が上、白い面は最大 720px、文字幅 672px）
+   1280px 以上: 2カラム（絵 440px ＋ 白い面 720px 以上） */
 @media (min-width: 960px) {
   .story { padding: var(--sp-8) 0; background: linear-gradient(to bottom, var(--sky-pale), var(--sky-soft)); }
-  .story-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
-    gap: var(--sp-7);
-    align-items: center;
-    width: min(var(--w-wide), calc(100% - var(--gutter) * 2));
-  }
   .story-bg {
     position: static;
     z-index: auto;
+    display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--sp-6);
     border: 4px solid var(--cloud);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
   }
   .story-panel { padding: var(--sp-6) var(--sp-5); }
+}
+@media (min-width: 1280px) {
+  .story-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    width: min(1200px, calc(100% - var(--gutter) * 2));
+  }
+  .story-bg { aspect-ratio: 1; margin-bottom: 0; }
 }
 
 /* 特徴: 文章だけの格子（PC 2列、スマホ 1列） */
