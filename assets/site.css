@@ -287,7 +287,6 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
 
 /* 2人目はスマホ〜1023px では出さない（src も入れない） */
 .hero-chara-box--second { display: none; }
-.hero-chara-2 { animation-delay: -2.7s; }
 
 /* 1024px 以上: 中央にロゴ・キャッチ・バッジ、左右に仲間を1人ずつ。
    立ち絵はヒーローの中心（= 草原の帯の中心）から等距離に置くので、
