@@ -509,3 +509,126 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
   .site-footer nav li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
   .site-footer nav a { display: flex; align-items: center; justify-content: center; min-height: 48px; }
 }
+/* 今いるページのリンク（下層ページだけで使う。index には付かない） */
+.site-footer a[aria-current="page"] {
+  color: var(--sky-band);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* =========================================================
+   下層ページ（規約類・ダウンロード）
+   <body class="subpage">。<main> の中の HTML は元のまま使う。
+   ========================================================= */
+
+/* ヘッダー下の空色の帯（CSS だけ）と、それに食い込む本文の面 */
+.subpage main {
+  padding: 32px 0 var(--sp-8);
+  background:
+    radial-gradient(ellipse 40% 120% at 18% 0, rgba(255, 255, 255, 0.35), transparent 70%) top / 100% 64px no-repeat,
+    linear-gradient(100deg, var(--sky-top), var(--sky) 55%, var(--sky-band)) top / 100% 64px no-repeat;
+}
+.subpage .card {
+  width: min(var(--w-text), calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--cloud);
+  box-shadow: var(--shadow);
+}
+@media (min-width: 720px) {
+  .subpage .card { padding: 44px; }
+}
+@media (min-width: 960px) {
+  .subpage main { padding-top: 56px; background-size: 100% 108px; }
+}
+
+/* 見出し（白地なので縁取りなし、◆なし） */
+.subpage h1 {
+  margin: 0 0 var(--sp-5);
+  color: var(--navy);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.45;
+}
+.subpage h2 {
+  margin: var(--sp-6) 0 var(--sp-3);
+  padding: 1px 0 1px 12px;
+  border-left: 5px solid var(--teal);
+  color: var(--navy);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+@media (min-width: 960px) {
+  .subpage h1 { font-size: 2rem; }
+}
+
+/* 本文中のリンク */
+.subpage main a { color: var(--teal-ink); text-decoration: underline; overflow-wrap: anywhere; }
+.subpage main a:hover { color: var(--navy); }
+
+/* リスト（.plain は番号を本文に持つのでマーカーなし） */
+.subpage main ol,
+.subpage main ul { padding-left: 1.4em; }
+.subpage .plain { padding-left: 0; list-style: none; }
+.subpage .plain li { margin-bottom: 0.75em; }
+.subpage .plain .plain { margin-top: 0.75em; padding-left: 1em; }
+
+/* 定義リスト（特定商取引法・資金決済法）: スマホは縦積み、720px 以上は表 */
+.subpage dl { margin: 0; border-top: 1px solid var(--line); }
+.subpage dt {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--sky-pale);
+  font-weight: 700;
+}
+.subpage dd {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px 16px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.subpage dd .plain { margin: 0.5em 0 0; }
+.subpage dd .plain li:last-child { margin-bottom: 0; }
+@media (min-width: 720px) {
+  .subpage dl { display: grid; grid-template-columns: 12em minmax(0, 1fr); }
+  .subpage dt { padding: 16px; border-bottom: 1px solid var(--line); }
+  .subpage dd { padding: 16px; }
+}
+
+/* ダウンロードページのストアボタンと運営表記 */
+.subpage .links {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.subpage .links li { margin: 0; }
+.subpage .links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: var(--navy);
+  color: var(--cloud);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(16, 32, 96, 0.22);
+}
+.subpage .links a:hover { background: var(--teal-ink); color: var(--cloud); }
+.subpage .legal {
+  margin: var(--sp-6) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink-sub);
+  font-size: var(--fs-small);
+}
+.subpage .legal p:last-child { margin-bottom: 0; }
