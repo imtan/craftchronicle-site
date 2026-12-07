@@ -506,7 +506,11 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
 }
 .pill-link:hover { background: var(--sky-soft); color: var(--navy); }
 .pill-link svg { width: 1em; height: 1em; fill: currentColor; }
-@media (min-width: 720px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+/* 2列は「◆最新情報はこちらから」（1.7rem で約350px）が1行に収まる幅になってから。
+   960px 以上で帯を 960px まで広げ、1列あたり 432px 以上を取る。それ未満は1列。 */
+@media (min-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; width: min(960px, calc(100% - var(--gutter) * 2)); }
+}
 
 /* 開発者 */
 .developer {
@@ -537,8 +541,8 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
   list-style: none;
   row-gap: var(--sp-2);
 }
-.site-footer nav li { padding: 0 0.9em; line-height: 1.5; }
-.site-footer nav li + li { border-left: 1px solid rgba(255, 255, 255, 0.45); }
+/* 区切り線は使わず、各リンクの左右に同じ余白を取る（折り返しても行頭に線が出ない） */
+.site-footer nav li { padding: 0 1em; line-height: 1.5; }
 .site-footer a { color: #fff; font-weight: 700; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; color: #fff; }
 .site-footer a:focus-visible { outline-color: var(--sky-band); }
@@ -547,7 +551,7 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
 @media (max-width: 599px) {
   .site-footer nav ul { flex-direction: column; align-items: stretch; row-gap: 0; }
   .site-footer nav li { padding: 0; }
-  .site-footer nav li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .site-footer nav li + li { border-top: 1px solid rgba(255, 255, 255, 0.18); }
   .site-footer nav a { display: flex; align-items: center; justify-content: center; min-height: 48px; }
 }
 /* 今いるページのリンク（下層ページだけで使う。index には付かない） */
