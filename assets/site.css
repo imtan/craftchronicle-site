@@ -285,6 +285,37 @@ a:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; border-ra
   .hero-chara { width: auto; height: 690px; }
 }
 
+/* 2人目はスマホ〜1023px では出さない（src も入れない） */
+.hero-chara-box--second { display: none; }
+.hero-chara-2 { animation-delay: -2.7s; }
+
+/* 1024px 以上: 中央にロゴ・キャッチ・バッジ、左右に仲間を1人ずつ。
+   立ち絵はヒーローの中心（= 草原の帯の中心）から等距離に置くので、
+   1440px では帯の左右の端あたり、1920px でも帯の内側に立つ。 */
+@media (min-width: 1024px) {
+  .hero { --chara-gap: 196px; }
+  .hero-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+  }
+  .hero-copy { padding-bottom: var(--sp-4); }
+  .hero-logo { width: 360px; }
+  .hero-catch { font-size: 2.5rem; }
+  .hero-chara-box,
+  .hero-chara-box--second {
+    display: block;
+    position: absolute;
+    bottom: 16px;
+    z-index: 0;
+    margin: 0;
+  }
+  .hero-chara-box { right: calc(50% + var(--chara-gap)); }
+  .hero-chara-box--second { right: auto; left: calc(50% + var(--chara-gap)); }
+  .hero-chara { width: auto; height: clamp(440px, 41vw, 560px); }
+}
+
 /* セクション共通 */
 .section { padding: var(--sp-8) 0; }
 .lead { padding: var(--sp-7) 0 var(--sp-8); text-align: center; }
